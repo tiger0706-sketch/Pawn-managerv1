@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Pawn Manager</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-bg">
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand gold-text fw-bold" href="#">PAWN MANAGER</a>
+        <div class="ms-auto">
+
+          <a href="add-customer.html" class="btn btn-outline-primary btn-sm me-2"
+            >Add Customer</a
+          >
+          <a href="add-pawn-item.html" class="btn btn-primary btn-sm me-2"
+            >New Pawn</a
+          >
+          <button onclick="logout()" class="btn btn-danger btn-sm">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4 animate-fade-in-up">
+      <!-- Dashboard Summary Stats -->
+      <div class="row mb-4" id="dashboardStats">
+        <div class="col-md-4 mb-3">
+          <div class="premium-card stat-card text-center p-4" onclick="filterTableByStatus('All')" style="cursor: pointer;">
+            <div class="stat-icon mb-2">💰</div>
+            <h6 class="text-muted text-uppercase mb-2 fw-bold">Total Disbursed</h6>
+            <h2 class="gold-text fw-bold mb-0" id="statTotalLoan">₹0</h2>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="premium-card stat-card text-center p-4" onclick="filterTableByStatus('Active')" style="cursor: pointer;">
+            <div class="stat-icon mb-2">📦</div>
+            <h6 class="text-muted text-uppercase mb-2 fw-bold">Active Pawns</h6>
+            <h2 class="text-primary fw-bold mb-0" id="statActiveCount">0</h2>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="premium-card stat-card text-center p-4" onclick="filterTableByStatus('Pending')" style="cursor: pointer;">
+            <div class="stat-icon mb-2">⚠️</div>
+            <h6 class="text-muted text-uppercase mb-2 fw-bold">Pending Action</h6>
+            <h2 class="text-danger fw-bold mb-0" id="statPendingCount">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="premium-card">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+              <h3 class="gold-text mb-0">Active Pawn Transactions</h3>
+              <div class="search-wrapper mt-3 mt-md-0">
+                <input type="text" id="searchInput" class="form-control rounded-pill shadow-sm pe-4" placeholder="Search customer or item..." style="min-width: 280px; padding-left: 20px;">
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table premium-table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Item</th>
+                    <th>Loan</th>
+                    <th>Est. Return</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pawnTableBody">
+                  <!-- Loaded via app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-light text-dark border-warning">
+          <div class="modal-header border-warning">
+            <h5 class="modal-title gold-text">Pawn Item Details</h5>
+            <button
+              type="button"
+              class="btn-close "
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body" id="detailModalBody">
+            <!-- Dynamic Content -->
+          </div>
+          <div class="modal-footer border-warning">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="printTicketFromDetails()"
+            >
+              Print Ticket
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      if (localStorage.getItem("ownerLoggedIn") !== "true")
+        window.location.href = "owner-login.html";
+      loadDashboardData();
+    </script>
+  </body>
+</html>

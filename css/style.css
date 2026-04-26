@@ -1,0 +1,365 @@
+:root {
+  --primary-color: #c5a059; /* Metallic gold/bronze for better light-theme contrast */
+  --secondary-color: #2c3e50;
+  --accent-color: #e67e22;
+  --bg-light: #f4f7f6; /* Sophisticated off-white backdrop */
+  --card-bg: #ffffff;
+  --text-dark: #100f0f;
+  --text-muted: #6c757d;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  font-family: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Vibrant Dashboard Background */
+.dashboard-bg {
+  background: linear-gradient(-45deg, #f4f7f6, #e2e8f0, #f8f9fa, #ffffff);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}
+
+/* Glowing text effect */
+.glow-text {
+  background: linear-gradient(135deg, #d4af37, #e67e22, #c5a059);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+  background-size: 200% auto;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* Interactive Customer Cards */
+.customer-item-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.customer-item-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(to bottom, #c5a059, #d4af37);
+  transition: width 0.3s ease;
+}
+
+.customer-item-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(197, 160, 89, 0.15);
+  border-color: rgba(197, 160, 89, 0.5);
+}
+
+.customer-item-card:hover::before {
+  width: 8px;
+}
+
+/* Premium White Cards with Interactive Floating Shadow */
+.premium-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Soft, airy glow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); /* Lift effect */
+}
+
+/* Stunning Interactive Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #d4af37, #c5a059);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 20px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #c5a059, #b8860b);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+  color: #ffffff;
+}
+
+.btn-outline-primary {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  font-weight: 500;
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-outline-warning {
+  border-color: #d4af37;
+  color: #d4af37;
+  font-weight: 500;
+}
+.btn-outline-warning:hover {
+  background-color: #d4af37;
+  color: #ffffff;
+}
+
+/* Crisp Clean Navbar */
+.navbar {
+  background: #ffffff !important;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  padding: 0.5rem 1rem !important;
+}
+
+.nav-link:hover {
+  color: var(--primary-color) !important;
+}
+
+/* Typography Updates */
+.gold-text {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* Beautiful Form Controls */
+.form-control,
+.form-select {
+  background: #fdfdfd;
+  border: 1px solid #e2e8f0;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.form-control:focus, 
+.form-select:focus {
+  background: #ffffff;
+  color: var(--text-dark);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Badges */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+.status-paid {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.status-overdue {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Ticket Detail Blocks */
+.ticket-container {
+  padding: 24px;
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  margin-top: 20px;
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+/* Modal Enhancements */
+.modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #fafBfc;
+}
+
+.modal-footer {
+  border-top: 1px solid #f1f5f9;
+  background-color: #fafBfc;
+}
+
+/* Interactive Animations & Enhancements */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Button Interactive Effects */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0); /* hardware accel */
+}
+
+.btn::after {
+  content: "";
+  background: rgba(255, 255, 255, 0.2);
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  padding-top: 120%;
+  padding-left: 120%;
+  margin-top: -60%;
+  margin-left: -60%;
+  opacity: 0;
+  transition: all 0.5s;
+}
+
+.btn:active::after {
+  padding-top: 0;
+  padding-left: 0;
+  margin-top: 0;
+  margin-left: 0;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Table Row Highlights */
+.table-hover tbody tr {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(197, 160, 89, 0.08) !important;
+  transform: scale(1.002);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Login Page Animated Gradient & Glassmorphism */
+.login-bg {
+  background: linear-gradient(-45deg, #100f0f, #2c3e50, #c5a059, #f4f7f6);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Dashboard Summary Cards */
+.stat-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(249, 250, 251, 1) 100%);
+  border-left: 5px solid var(--primary-color);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  bottom: -50%;
+  left: -50%;
+  background: linear-gradient(to bottom, rgba(229, 172, 142, 0), rgba(255,255,255,0.5) 50%, rgba(229, 172, 142, 0));
+  transform: rotateZ(60deg) translate(-5em, 7.5em);
+  opacity: 0;
+  transition: all 0.8s ease-out;
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+  transform: rotateZ(60deg) translate(20em, -15em);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border-left-color: var(--accent-color);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  opacity: 0.8;
+}
+
+/* Search Wrapper Interactions */
+.search-wrapper input {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+}
+
+.search-wrapper input:focus {
+  max-width: 350px;
+  background-color: #ffffff;
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.15);
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+/* Table row styling tweaks */
+.table td {
+  vertical-align: middle;
+}
+
